@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       # cspell:ignore agilepathway
-      - uses: agilepathway/label-checker@7e36291d6bfe1ddb6cbc8cd5081d2eb85ba1f7c6 # v2.0.75
+      - uses: agilepathway/label-checker@74b3faae7e17324d0f27064e74235a6603986dd0 # v2.1.14
         with:
           any_of: >-
             🐛 Bug,✨ Feature,⚙️ Enhancement,⚠️ Interface,❗ Behavior,📝 Docs,🔨 Maintenance,⬆️ Lock,🖱️ DX
