@@ -89,7 +89,9 @@ jobs:
             **/pyproject.toml
             **/uv.lock
           cache-suffix: test-${{ matrix.python-version }}
-      - uses: $/cache-sympy
+      # Coverage would otherwise depend on which expressions are already cached
+      - if: ${{ !matrix.codecov }}
+        uses: $/cache-sympy
       - if: inputs.multithreaded
         name: Activate pytest multithreading
         run: echo "PYTEST_XDIST_WORKER_COUNT=auto" | tee -a $GITHUB_ENV
