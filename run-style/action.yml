@@ -29,7 +29,7 @@ runs:
       if: steps.cmd.outputs.batch-hooks != 'true'
       run: uv tool install --python=${{ inputs.python-version }} --with pre-commit-uv pre-commit
       shell: bash
-    - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
+    - uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa # v0.11.4
       if: contains(steps.cmd.outputs.cmd, 'pixi')
       with:
         cache: true
