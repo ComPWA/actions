@@ -13,8 +13,8 @@ content-type = "text/markdown"
 
 [dependency-groups]
 dev = [
-    "ruff",
-    "ty",
+    "ruff>=0.17.7",
+    "ty>=1.0.0",
     { include-group = "style" },
 ]
 style = [
@@ -118,20 +118,21 @@ ignore = [
     "DOC",
     "PTH",
     "any-type",
-    "if-else-block-instead-of-if-exp",
+    "docstring-section-name-without-colon",
+    "if-else-assignment-to-same-variable",
     "implicit-namespace-package",
-    "incorrect-blank-line-before-class",
+    "incorrect-blank-line-before-class-docstring",
     "line-too-long",
     "logging-f-string",
+    "manual-path-read",
+    "manual-path-write",
     "missing-copyright-notice",
-    "missing-dashed-underline-after-section",
-    "missing-section-name-colon",
+    "missing-docstring-section-underline",
     "missing-trailing-comma",
-    "multi-line-summary-second-line",
+    "multiline-docstring-summary-on-first-line",
     "non-empty-init-module",
     "print",
     "pytest-fixture-incorrect-parentheses-style",
-    "read-whole-file",
     "reimplemented-starmap",
     "single-line-implicit-string-concatenation",
     "undocumented-magic-method",
@@ -140,7 +141,6 @@ ignore = [
     "undocumented-public-init",
     "undocumented-public-method",
     "unspecified-encoding",
-    "write-whole-file",
 ]
 select = ["ALL"]
 task-tags = ["cspell"]
@@ -163,7 +163,7 @@ key-empty = "off"
 
 [[tool.tombi.schemas]]
 root = "tool.compwa.policy"
-path = "https://raw.githubusercontent.com/ComPWA/policy/0.10.9/compwa-policy.schema.json"
+path = "https://raw.githubusercontent.com/ComPWA/policy/0.10.12/compwa-policy.schema.json"
 include = ["pyproject.toml"]
 
 [tool.ty.rules]
@@ -173,3 +173,6 @@ possibly-unresolved-reference = "warn"
 
 [tool.ty.terminal]
 error-on-warning = true
+
+[tool.ty.project-manager]
+script = "uv"
