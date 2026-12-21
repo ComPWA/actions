@@ -1,7 +1,6 @@
 {
   "[git-commit]": {
-    "editor.rulers": [72],
-    "rewrap.wrappingColumn": 72
+    "editor.rulers": [72]
   },
   "[json]": {
     "editor.wordWrap": "on"
@@ -33,7 +32,6 @@
   "python.defaultInterpreterPath": ".venv/bin/python",
   "python.terminal.activateEnvironment": false,
   "redhat.telemetry.enabled": false,
-  "rewrap.wrappingColumn": 88,
   "ruff.enable": true,
   "ruff.importStrategy": "fromEnvironment",
   "ruff.organizeImports": true,

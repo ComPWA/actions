@@ -63,7 +63,7 @@ def _format_skipped_version(skipped_python_versions: str) -> set[PYTHON_VERSION]
     return set(skipped_python_versions.split(" "))  # ty:ignore[invalid-explicit-return]
 
 
-def create_job_matrix(  # ruff: ignore[too-many-arguments,too-many-positional-arguments]
+def create_job_matrix(  # ruff: ignore[too-many-parameters,too-many-positional-parameters]
     coverage_python_version: PYTHON_VERSION | Literal[""],
     macos_python_version: PYTHON_VERSION | Literal[""],
     skipped_python_versions: set[PYTHON_VERSION] | None,
