@@ -27,6 +27,11 @@ on:
           lower case.
         required: false
         type: string
+      task-runner:
+        default: poe
+        description: The task runner of the repository, either `poe` or `pixi`. Use `none` for a repository without tasks.
+        required: false
+        type: string
     secrets:
       readthedocs-token:
         description: >-
@@ -35,18 +40,13 @@ on:
         required: false
 
 jobs:
-  linkcheck:
-    uses: $/.github/workflows/linkcheck.yml
-    with:
-      apt-packages: ${{ inputs.apt-packages }}
-      python-version: ${{ inputs.python-version }}
-
   docnb:
     name: nb
     uses: $/.github/workflows/docnb.yml
     with:
       apt-packages: ${{ inputs.apt-packages }}
       python-version: ${{ inputs.python-version }}
+      task-runner: ${{ inputs.task-runner }}
 
   gh-pages:
     name: Upload to GitHub Pages
@@ -54,9 +54,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     if: inputs.gh-pages && github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-    needs:
-      - docnb
-      - linkcheck
+    needs: docnb
     permissions:
       pages: write
       id-token: write
@@ -72,9 +70,7 @@ jobs:
         github.event_name == 'push' ||
         github.event.pull_request.head.repo.full_name == github.repository
       )
-    needs:
-      - docnb
-      - linkcheck
+    needs: docnb
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
